@@ -1,5 +1,5 @@
 // Incidents page: the visitor classifies five incidents. Each right call closes one and unlocks a CV chapter.
-import { alerts } from '../data/game.js';
+import { alerts } from '../data/game.js?v=8b163fb5';
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const emote = (emotion, ms = 1600) => window.dispatchEvent(new CustomEvent('kv:emote', { detail: { emotion, ms } }));
 export function initIncidents() {

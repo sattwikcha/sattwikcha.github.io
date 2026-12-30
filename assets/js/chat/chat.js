@@ -1,9 +1,9 @@
-import { botSvg } from '../mascot/bot.js';
-import { person } from '../data/cv.js';
-import { answer, looksLikeJD } from './engine.js';
-import { suggestions } from './kb.js';
-import { matchJD, reportToText } from './jd.js';
-import { startTour } from './tour.js';
+import { botSvg } from '../mascot/bot.js?v=8b163fb5';
+import { person } from '../data/cv.js?v=8b163fb5';
+import { answer, looksLikeJD } from './engine.js?v=8b163fb5';
+import { suggestions } from './kb.js?v=8b163fb5';
+import { matchJD, reportToText } from './jd.js?v=8b163fb5';
+import { startTour } from './tour.js?v=8b163fb5';
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const MIC = '<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><rect x="7" y="2.5" width="6" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M4.5 9.5a5.5 5.5 0 0 0 11 0M10 15v2.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>';

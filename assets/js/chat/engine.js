@@ -1,6 +1,6 @@
-import { skills, notOnCv } from '../data/cv.js';
-import { intents, fallback, skillReply, missingReply, unknownReply } from './kb.js';
-import { normalize, similarity, COMMON } from './fuzzy.js';
+import { skills, notOnCv } from '../data/cv.js?v=8b163fb5';
+import { intents, fallback, skillReply, missingReply, unknownReply } from './kb.js?v=8b163fb5';
+import { normalize, similarity, COMMON } from './fuzzy.js?v=8b163fb5';
 const aliasList = [
     ...skills.flatMap((s) => [s.name, ...s.aliases].map((a) => ({ alias: normalize(a), kind: 'have', name: s.name }))),
     ...notOnCv.flatMap((m) => [m.name, ...m.aliases].map((a) => ({ alias: normalize(a), kind: 'missing', name: m.name }))),

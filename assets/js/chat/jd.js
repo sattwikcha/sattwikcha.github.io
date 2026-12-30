@@ -1,7 +1,7 @@
 // Job-description matcher. Compares a pasted JD against facts in cv.ts only.
-import { person, yearsOfExperience, skills, notOnCv } from '../data/cv.js';
-import { normalize } from './fuzzy.js';
-import { findTools } from './engine.js';
+import { person, yearsOfExperience, skills, notOnCv } from '../data/cv.js?v=8b163fb5';
+import { normalize } from './fuzzy.js?v=8b163fb5';
+import { findTools } from './engine.js?v=8b163fb5';
 // Generic requirement concepts that JDs use instead of product names.
 const concepts = [
     { label: 'SIEM', re: /\bsiem\b|log (management|analysis)|security monitoring/, mark: 'ok', note: 'Microsoft Sentinel (PB Pay), IBM QRadar (Policybazaar), Seceon (Airtel)' },

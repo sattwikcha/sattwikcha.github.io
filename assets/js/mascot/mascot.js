@@ -1,5 +1,5 @@
-import { botSvg } from './bot.js';
-import { readPalette } from './face.js';
+import { botSvg } from './bot.js?v=8b163fb5';
+import { readPalette } from './face.js?v=8b163fb5';
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const store = {
     get(k) { try {
@@ -126,7 +126,7 @@ export class Mascot {
         });
     }
     async openChat(mode) {
-        const m = await import('../chat/chat.js');
+        const m = await import('../chat/chat.js?v=8b163fb5');
         m.openChat(this, mode);
     }
     setAskExpanded(open) { this.root.querySelector('.kv-ask').setAttribute('aria-expanded', String(open)); }
@@ -346,6 +346,13 @@ function introOnce(m) {
         if (document.querySelector('.kv-chat:not([hidden])'))
             return;
         m.emote('happy', 2500);
+        if (matchMedia('(max-width: 640px)').matches) { // a full bubble would cover the page on a phone: a short label will do
+            m.root.dataset.hello = '';
+            const done = () => { delete m.root.dataset.hello; removeEventListener('scroll', done); };
+            window.setTimeout(done, 5000);
+            addEventListener('scroll', done, { passive: true });
+            return;
+        }
         m.say('Hi, I’m Analyst Octo, Sattwik’s AI twin. Ask me anything about my work in security operations.', {
             ms: 9000,
             actions: [

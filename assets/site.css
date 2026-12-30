@@ -3133,15 +3133,7 @@ html[data-theme="light"] .ring-core { background: #e11d48; color: #fff; }
 .proj-grid, .three-col { align-items: stretch; }
 
 /* Correlations: a list on phones instead of the graph */
-.graph-list { display: none; }
 @media (max-width: 640px) {
-  .wb-ov .graph-card { display: none; }
-  .graph-list { display: grid; gap: 10px; list-style: none; margin: 0 0 12px; padding: 0; grid-row: 1; }
-  .graph-list li { background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--r-m); padding: 14px; }
-  .graph-list h3 { margin: 0; font-size: 1rem; }
-  .graph-list p { margin: 4px 0 0; color: var(--ink-2); font-size: 0.875rem; line-height: 1.45; }
-  .graph-list-tools { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px !important; }
-  .graph-list-tools span { font-size: 0.8125rem; padding: 2px 8px; border-radius: 6px; background: var(--bg-3); color: var(--ink); }
   .wb-tabs [role="tablist"] { overflow-x: auto; }
 }
 
@@ -3735,9 +3727,7 @@ html[data-theme] .gn-domain.gn-support .gn-badge rect { fill: #3f3f48; }
 .insight-tools li { padding: 4px 10px; border-radius: 999px; border: 1px solid #2c2c33; background: #17171b; font-size: 0.8125rem; color: #e4e4e7; }
 /* phones: the summary comes before the list of areas */
 @media (max-width: 640px) {
-  .graph-list { grid-row: 2; }
   .wb-ov .insight { grid-row: 1; }
-  .wb-ov .insight-note { display: none; }
 }
 
 /* projects v3: flagship steps in a 2 x 3 grid under the summary */
@@ -4152,3 +4142,108 @@ h1, h2, h3, .page-meta, .sim-s { text-wrap: balance; }
 @media (prefers-reduced-motion: reduce) { .kql-run.is-ready { animation: none; box-shadow: 0 0 0 3px #f43f5e66; } .kq .is-new tbody tr { animation: none; } }
 .kql-editor .btn.kql-run:disabled { background: #26262b; border-color: #26262b; color: #9a9aa5; opacity: 1; }
 @media (max-width: 640px) { .kq-tables { display: none; } }
+
+/* ===== Phone layout =====
+   One header, grouped lists instead of stacks of boxes, whole maps, thumb-sized controls. */
+.rd-cta-short { display: none; margin: 0; }
+@media (max-width: 900px) {
+  /* section row: slides under the header while reading down */
+  .nav.side { padding: 0 8px; min-height: 0; border-bottom: 1px solid #1d1d21; transition: transform .22s ease; scrollbar-width: none; }
+  .nav.side::-webkit-scrollbar { display: none; }
+  .nav-away .nav.side:not(:focus-within) { transform: translateY(-101%); }
+  .nav.side ul { gap: 0; -webkit-mask-image: none; mask-image: none; padding-right: 0; }
+  .nav.side a, html[data-theme] .nav.side a { min-height: 44px; padding: 0 12px; font-size: .875rem; color: #a1a1aa; border-radius: 0; }
+  html[data-theme="dark"] .nav.side a[aria-current="true"] { background: none; color: #fff; font-weight: 700; box-shadow: inset 0 -2px 0 #f43f5e; }
+  main section[id], .lab-part, .rd-detail { scroll-margin-top: calc(var(--top) + 56px); }
+}
+@media (prefers-reduced-motion: reduce) { .nav.side { transition: none; } }
+@media (max-width: 640px) {
+  /* overview */
+  .hero-role .hr-dot { display: none; } .hero-role .nb { display: block; color: #fb7185; }
+  .hero-role { font-size: 1rem; }
+
+  /* threat radar */
+  .rd-map-wrap { overflow: hidden; margin-inline: calc(var(--pad) * -1); border-radius: 0; border-inline: 0; }
+  .rd-map { width: 100%; }
+  .rd-map .rd-place { display: none; }
+  .rd-map .rd-blip .rd-dot { r: 12; stroke-width: 3; } .rd-map .rd-blip.is-sel .rd-dot { r: 17; stroke-width: 6; }
+  .rd-map .rd-arc { stroke-width: 3; stroke-dasharray: 8 9; } .rd-map .rd-arc.is-sel { stroke-width: 6; }
+  .rd-map .rd-soc { r: 13; stroke-width: 5; }
+  .rd-soc-label rect { x: -50px; width: 100px; transform: translateY(24px) scale(2.700); } .rd-soc-label text { font-size: 11px; transform: translateY(24px) scale(2.700); }
+  .rd-legend { margin-block: 10px; }
+  .rd-detail:has(> .rd-cta) { padding: 0; border: 0; background: none; }
+  .rd-cta { padding: 16px; border-style: solid; border-width: 1px; border-color: #5b1a2b; gap: 10px; }
+  .rd-cta-ico, .rd-cta-steps { display: none; } .rd-cta-short { display: block; color: #c4c4cc; } .rd-cta-h { margin: 0; }
+  .rd-cta-go { width: 100%; margin: 0; }
+  .rd-feed { max-height: none; overflow: visible; }
+  .rd-feed > li:nth-child(n+6) { display: none; }
+  .rd-item { grid-template-columns: 62px minmax(0, 1fr); grid-template-areas: "code ind" "code meta"; padding: 10px 12px; }
+  .rd-item .rd-time { display: none; } .rd-item .rd-code { justify-self: stretch; text-align: center; }
+  .rd-item .rd-ind { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: .875rem; }
+  .rd-feed-head { flex-wrap: wrap; gap: 2px 10px; }
+
+  /* lists of points share one card */
+  .playbooks-strip, .pj-steps, .pj-changed { display: block; background: #131316; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .playbooks-strip li, .pj-steps li, .pj-changed li { border: 0 !important; border-radius: 0 !important; background: none !important; padding: 14px 16px; margin: 0; }
+  .playbooks-strip li + li, .pj-steps li + li, .pj-changed li + li { border-top: 1px solid var(--line) !important; }
+
+  /* skills map: the drawing first, then the summary */
+  .wb-ov .insight { grid-row: 2; } .insight-sub, .insight-tools { display: none; }
+
+  /* matrix filters: one row to swipe */
+  .filters, .wb-filters, [role="group"]:has(> .filter) { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--pad) * -1); padding-inline: var(--pad); }
+  .filter { flex: none; }
+
+  /* lab */
+  .kpi-mini-wide { display: none; }
+  .tbl-inc th:nth-child(2), .tbl-inc td:nth-child(2) { display: none; }
+  .inc-acts .btn, .inc-detail .btn { width: 100%; }
+  .kq-list { display: flex; flex-wrap: wrap; gap: 8px; } .kq-q { width: auto; height: auto; min-height: 42px; border-radius: 999px; padding: 8px 14px; }
+  .kq .kql-out { min-height: 132px; } .kq-ghost { inset: 12px 16px; } .kq-ghost i:nth-child(n+7) { display: none; }
+
+  /* Analyst Octo: a short hello, then out of the way */
+  .kv-root .kv-ask.kv-fab { width: 56px; height: 56px; } .kv-root .kv-fab .bot { width: 42px !important; }
+  .kv-root[data-hello] .kv-fab-tip { opacity: 1 !important; background: #e11d48; color: #fff; animation: tip-pop .4s both; }
+}
+@media (max-width: 640px) {
+  .pj-changed li, .pj-steps li { position: relative; padding-left: 54px !important; }
+  .pj-changed li::before, .pj-steps li::before { left: 16px !important; top: 16px !important; transform: none !important; }
+  .cr-list, .ed-list { display: block; background: #131316; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .cr-list li, .ed-list li { border: 0; border-radius: 0; background: none; padding: 14px 16px; }
+  .cr-list li + li, .ed-list li + li { border-top: 1px solid var(--line); }
+  .kq-list { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--pad) * -1); padding: 2px var(--pad); }
+  .kq-list li { flex: none; } .kq-q { white-space: nowrap; }
+  .lp-steps { flex-wrap: nowrap !important; gap: 6px !important; } .lp-steps li { flex: 1 1 auto; padding-inline: 8px !important; font-size: .8125rem; } .lp-steps a { white-space: nowrap; }
+}
+@media (max-width: 374px) { .lp-steps { flex-wrap: wrap !important; } }
+@media (max-width: 640px) { .rd-cta-short { margin: 4px 0 14px; } .ct-form .cform-actions .btn.ct-copy, .ct-form .cform-actions .btn { width: 100% !important; flex: 1 1 100% !important; } }
+
+/* matrix: names get the room, employer columns stay narrow */
+@media (max-width: 640px) {
+  .matrix-box { padding: var(--pad); }
+  .matrix thead .m-emp, .matrix .m-yes, .matrix .m-no { width: 56px; padding-inline: 2px; }
+  .matrix th, .matrix td { padding-block: 10px; } .matrix tbody th { padding-left: 12px; line-height: 1.35; }
+  .matrix .m-empn { display: none; }
+}
+
+/* ===== Skills map on phones: the same map, drawn tall ===== */
+.graph-tall { display: none; }
+.gn-sat { animation: none; }
+@media (prefers-reduced-motion: reduce) { .gn-sat { display: none; } }
+@media (max-width: 640px) {
+  .graph-wide { display: none; }
+  .graph-tall { display: block; width: 100%; min-width: 0; height: auto; touch-action: manipulation; }
+  .wb-ov .graph-card { grid-row: 1; min-height: 0; } .wb-ov .insight { grid-row: 2; }
+  .graph-wrap { overflow: hidden; } .graph-wrap::after { content: none; }
+  .graph-zoom { display: none; }
+  .graph-bar { padding: 8px 14px; gap: 4px 14px; } .graph-bar .legend { gap: 4px 12px; font-size: .75rem; }
+  .graph-tall .gl { font-size: 13px; } .graph-tall .gl-tool { font-size: 12px; } .graph-tall .gl-hub { font-size: 14px; }
+  .graph-tall .ge-core { stroke-width: 1.8; } .graph-tall .ge-tool { opacity: .3; } .graph-tall .ge-corr { opacity: .3; }
+  .graph-tall .ge.is-hot { opacity: 1; stroke-width: 2.2; }
+  .insight-tools { display: flex; } .insight-sub { display: block; }
+}
+@media (max-width: 640px) {
+  .graph-tall .g-heads text { paint-order: stroke; stroke: #131316; stroke-width: 10px; stroke-linejoin: round; fill: #8b8b96; }
+  .graph-tall .ge-reach { display: none; } /* the lit boxes say enough; these long lines would cross every label */
+  .graph-tall .gn.is-sel .gn-in, .graph-tall .gn:hover .gn-in { transform: scale(1.03); }
+}

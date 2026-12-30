@@ -1,4 +1,4 @@
-import { tourStops } from './kb.js';
+import { tourStops } from './kb.js?v=8b163fb5';
 let active = false;
 export function startTour(m) {
     if (m.hidden)

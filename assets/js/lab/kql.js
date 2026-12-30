@@ -1,6 +1,6 @@
 // A tiny KQL-flavoured query engine over the CV. Supports: Table | where | project | take/limit |
 // count | sort/order by | summarize count() by Col | search "text" | .show tables
-import { person, roles, skills, results, credentials, education, achievements, employerShort } from '../data/cv.js';
+import { person, roles, skills, results, credentials, education, achievements, employerShort } from '../data/cv.js?v=8b163fb5';
 export const tables = [
     { name: 'Profile', rows: [{ Name: person.name, Title: person.title, Focus: person.focus, Location: person.location }] },
     { name: 'Experience', rows: roles.map((r) => ({ Company: r.company, Title: r.title, Start: r.start, End: r.end ?? 'present', Location: r.location, InShort: r.inShort })) },

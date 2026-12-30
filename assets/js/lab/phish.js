@@ -14,7 +14,7 @@ export function mount(el) {
     const total = keys.length;
     el.innerHTML = `<div class="phish ph2">
     <div class="ph-mail">
-      <p class="ph-ask">Click anything in this email that looks suspicious.</p>
+      <p class="ph-ask">Select anything in this email that looks suspicious.</p>
       <article class="mail" aria-label="Fictional suspicious email">
         <div class="mail-top">
           <span class="mail-av" aria-hidden="true">NB</span>
@@ -34,7 +34,7 @@ export function mount(el) {
     <aside class="ph-side" aria-label="Red flags">
       <div class="ph-prog"><b data-ph-n>0</b> of ${total} red flags<div class="ph-bar"><i data-ph-bar></i></div></div>
       <ol class="ph-list">${keys.map((k) => `<li data-ph="${k}"><span class="ph-chk" aria-hidden="true"></span><span class="ph-name">?</span></li>`).join('')}</ol>
-      <p class="ph-tip" aria-live="polite">Hover over or tap and hold the button to see where it really goes.</p>
+      <p class="ph-tip" aria-live="polite">Hover over the button, or tap and hold it, to see where it really goes.</p>
     </aside>
   </div>`;
     const tip = el.querySelector('.ph-tip');

@@ -1,4 +1,4 @@
-import { person, skills, notOnCv, yearsOfExperience } from '../data/cv.js';
+import { person, skills, notOnCv, yearsOfExperience } from '../data/cv.js?v=8b163fb5';
 const yrs = () => Math.round(yearsOfExperience());
 /** Turns a third-person CV line ("At PB Pay he manages…") into Analyst Octo's voice ("At PB Pay I manage…"). */
 export function firstPerson(t) {

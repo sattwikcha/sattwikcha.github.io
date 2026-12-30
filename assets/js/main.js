@@ -1,10 +1,10 @@
-import { person } from './data/cv.js';
-import { initIncidents } from './game/incidents.js';
-import { initWorkbench } from './graph.js';
-import { initRadar } from './radar.js';
-import { getMascot } from './mascot/mascot.js';
-import { watchTitleCase } from './titlecase.js';
-import { initLogo } from './logo.js';
+import { person } from './data/cv.js?v=8b163fb5';
+import { initIncidents } from './game/incidents.js?v=8b163fb5';
+import { initWorkbench } from './graph.js?v=8b163fb5';
+import { initRadar } from './radar.js?v=8b163fb5';
+import { getMascot } from './mascot/mascot.js?v=8b163fb5';
+import { watchTitleCase } from './titlecase.js?v=8b163fb5';
+import { initLogo } from './logo.js?v=8b163fb5';
 const $ = (s, root = document) => root.querySelector(s);
 const $$ = (s, root = document) => Array.from(root.querySelectorAll(s));
 export const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -17,14 +17,30 @@ function initNav() {
             if (!en.isIntersecting)
                 return;
             links.forEach((l) => l.removeAttribute('aria-current'));
-            map.get(en.target.id)?.setAttribute('aria-current', 'true');
+            const a = map.get(en.target.id);
+            a?.setAttribute('aria-current', 'true');
+            // Phones: the section row scrolls sideways, so keep the current one in the middle.
+            const row = a?.closest('.nav');
+            if (a && row && row.scrollWidth > row.clientWidth) {
+                const r = a.getBoundingClientRect();
+                row.scrollTo({ left: row.scrollLeft + r.left - (innerWidth - r.width) / 2, behavior: reducedMotion() ? 'auto' : 'smooth' });
+            }
         });
     }, { rootMargin: '-45% 0px -50% 0px' });
     $$('main section[id]').forEach((s) => io.observe(s));
+    // Phones: the section row steps aside while reading down and returns on the way up.
+    let last = scrollY;
+    addEventListener('scroll', () => {
+        const y = scrollY;
+        if (Math.abs(y - last) < 8)
+            return;
+        document.documentElement.classList.toggle('nav-away', y > last && y > 160);
+        last = y;
+    }, { passive: true });
 }
 /* ---------- Top search: asks Kavach ---------- */
 async function askChat(q) {
-    const m = getMascot() ?? (await import('./mascot/mascot.js')).initMascot(); // asked before Analyst Octo has loaded
+    const m = getMascot() ?? (await import('./mascot/mascot.js?v=8b163fb5')).initMascot(); // asked before Analyst Octo has loaded
     if (!m)
         return;
     await m.openChat('ask');
@@ -347,9 +363,9 @@ function initLab() {
             return;
         pane.dataset.mounted = '1';
         if (pane.dataset.labPane === 'kql')
-            (await import('./lab/kql.js')).mount(pane);
+            (await import('./lab/kql.js?v=8b163fb5')).mount(pane);
         if (pane.dataset.labPane === 'phish')
-            (await import('./lab/phish.js')).mount(pane);
+            (await import('./lab/phish.js?v=8b163fb5')).mount(pane);
     };
     // Load each drill when it comes near the screen.
     const io = new IntersectionObserver((en) => en.forEach((x) => {
@@ -362,7 +378,7 @@ function initLab() {
 }
 /* ---------- Mascot (after the page is usable) ---------- */
 function initMascot() {
-    const start = () => import('./mascot/mascot.js').then((m) => m.initMascot());
+    const start = () => import('./mascot/mascot.js?v=8b163fb5').then((m) => m.initMascot());
     const ric = window.requestIdleCallback;
     if (ric)
         ric(start, { timeout: 1500 });

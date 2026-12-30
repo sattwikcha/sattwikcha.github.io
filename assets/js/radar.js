@@ -1,7 +1,7 @@
 // Threat radar: a simulated IOC feed on a dotted world map. Indicators fly from their region to the SOC.
 // Fictional indicators; the handling and tools come from the CV.
-import { kinds, regions, stages, indicator, mix, actions, SOC } from './data/radar.js';
-import { MAP_W, MAP_H, LAT_TOP, LAT_BOT } from './data/worldmap.js';
+import { kinds, regions, stages, indicator, mix, actions, SOC } from './data/radar.js?v=8b163fb5';
+import { MAP_W, MAP_H, LAT_TOP, LAT_BOT } from './data/worldmap.js?v=8b163fb5';
 const SVGNS = 'http://www.w3.org/2000/svg';
 const SWEEP = 6000, BATCH = 12, MAX = 30;
 const kindOf = (t) => kinds.find((k) => k.id === t);
@@ -87,6 +87,8 @@ export function initRadar() {
         }
         return e;
     }
+    const mapWrap = root.querySelector('.rd-map-wrap');
+    const isMini = () => mapWrap.clientWidth < 480;
     function drawMap() {
         const now = performance.now();
         const shown = [];
@@ -105,10 +107,13 @@ export function initRadar() {
         }
         // DX-cluster style call-outs: one per source spot, newest first, stacked when they share a place.
         const stack = new Map();
-        const zoom = Math.min(1.7, Math.max(1, 11 / (9.5 * ((tagsG.ownerSVGElement.clientWidth || MAP_W) / MAP_W))));
+        const mini = isMini();
+        const zoom = Math.min(mini ? 3.4 : 1.7, Math.max(1, 11 / (9.5 * ((tagsG.ownerSVGElement.clientWidth || MAP_W) / MAP_W))));
         const boxes = [];
         let tags = '';
         shown.slice(0, 16).forEach((e) => {
+            if (mini && e.id !== selected)
+                return; // small map: dots only, plus a label for the one picked
             const k = kindOf(e.type), st = statusOf(e, now);
             const key = `${Math.round(e.x / 30)}:${Math.round(e.y / 30)}`;
             const n = stack.get(key) || 0;
@@ -116,7 +121,7 @@ export function initRadar() {
             if (n > 2)
                 return;
             const w = (k.code.length * 7.4 + 12) * zoom;
-            const right = e.x < MAP_W - 70;
+            const right = e.x < MAP_W - 70 * zoom;
             const tx = right ? e.x + 7 : e.x - 7 - w, ty = e.y - 20 * zoom - n * 18 * zoom;
             boxes.push([tx, ty, tx + w, ty + 15 * zoom]);
             tags += `<g class="rd-tag st-${st}${e.id === selected ? ' is-sel' : ''}" data-ev="${e.id}" transform="translate(${tx.toFixed(1)} ${ty.toFixed(1)}) scale(${zoom.toFixed(2)})"><rect width="${(w / zoom).toFixed(1)}" height="15" rx="2.5"/><text x="${(w / zoom / 2).toFixed(1)}" y="11" text-anchor="middle">${k.code}</text></g>`;
@@ -159,6 +164,7 @@ export function initRadar() {
         <div class="rd-cta">
           <span class="rd-cta-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg></span>
           <h3 class="rd-cta-h">Your turn: make the call</h3>
+          <p class="rd-cta-short">Tap a threat on the map or in the feed, then choose what to do with it.</p>
           <ol class="rd-cta-steps">
             <li><span><b>Pick a threat</b> on the map or in the feed</span></li>
             <li><span><b>Choose an action</b>: block, isolate, escalate or tune out</span></li>
@@ -241,10 +247,6 @@ export function initRadar() {
         if (selected && matchMedia('(max-width: 900px)').matches)
             detail.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'nearest' });
     }
-    // On phones the map scrolls sideways: start with India in the middle.
-    const wrap = root.querySelector('.rd-map-wrap');
-    if (wrap && wrap.scrollWidth > wrap.clientWidth)
-        wrap.scrollLeft = ((SX + 6) / 1012) * wrap.scrollWidth - wrap.clientWidth / 2;
     // Seed: a screen's worth of history at different stages.
     for (let i = 0; i < 18; i++)
         spawn(Math.max(400, 52000 - i * 2900 - rnd() * 1500));
@@ -283,6 +285,14 @@ export function initRadar() {
         const ask = t.closest('[data-rd-ask]');
         if (ask) {
             dispatchEvent(new CustomEvent('kv:ask', { detail: { q: ask.dataset.rdAsk } }));
+            return;
+        }
+        const map = t.closest('.rd-map');
+        if (map && isMini()) { // fingers are bigger than dots: take the nearest threat
+            const m = map.getScreenCTM();
+            const near = events.filter(matches).map((e) => ({ e, d: Math.hypot(e.x * m.a + m.e - ev.clientX, e.y * m.d + m.f - ev.clientY) })).sort((a, b) => a.d - b.d)[0];
+            if (near && near.d < 30)
+                select(near.e.id);
             return;
         }
         const evEl = t.closest('[data-ev]');
